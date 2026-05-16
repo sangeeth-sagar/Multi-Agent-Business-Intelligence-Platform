@@ -1,0 +1,115 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --surface:               #131315;
+  --surface-dim:           #131315;
+  --surface-bright:        #39393b;
+  --surface-container-lowest: #0e0e10;
+  --surface-container-low: #1b1b1d;
+  --surface-container:     #1f1f21;
+  --surface-container-high:#2a2a2c;
+  --surface-container-highest:#353437;
+  --surface-variant:       #353437;
+  --on-surface:            #e5e1e4;
+  --on-surface-variant:    #cbc3d7;
+  --outline:               #958ea0;
+  --outline-variant:       #494454;
+  --primary:               #d0bcff;
+  --on-primary:            #3c0091;
+  --primary-container:     #a078ff;
+  --on-primary-container:  #340080;
+  --secondary:             #4edea3;
+  --on-secondary:          #003824;
+  --secondary-container:   #00a572;
+  --tertiary:              #c8c6c7;
+  --on-tertiary:           #313031;
+  --tertiary-fixed-dim:    #c8c6c7;
+  --on-tertiary-fixed-variant: #474647;
+  --error:                 #ffb4ab;
+  --error-container:       #93000a;
+  --background:            #131315;
+  --on-background:         #e5e1e4;
+}
+
+html, body { height: 100%; }
+
+body {
+  background: var(--background);
+  color: var(--on-background);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--surface-container-lowest); }
+::-webkit-scrollbar-thumb { background: var(--outline-variant); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--outline); }
+
+::selection { background: var(--primary-container); color: var(--on-primary-container); }
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes logEntry {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(208,188,255,0.2); }
+  50%       { box-shadow: 0 0 20px rgba(208,188,255,0.5); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.terminal-cursor {
+  display: inline-block;
+  width: 8px; height: 14px;
+  background: var(--primary);
+  animation: blink 1s step-end infinite;
+  vertical-align: middle;
+  margin-left: 4px;
+  border-radius: 1px;
+}
+
+.log-line {
+  animation: logEntry 0.35s ease-out forwards;
+}
+
+.glass-panel {
+  background: rgba(20, 20, 22, 0.75);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(149, 142, 160, 0.18);
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  font-size: inherit;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+/* Prose styles for markdown output */
+.plan-prose h1, .plan-prose h2 { color: var(--primary); font-family: 'Inter', sans-serif; font-weight: 600; margin-bottom: 12px; margin-top: 20px; letter-spacing: -0.01em; }
+.plan-prose h3, .plan-prose h4 { color: var(--secondary); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 16px; margin-bottom: 8px; }
+.plan-prose p { color: var(--on-surface-variant); margin-bottom: 12px; line-height: 1.7; }
+.plan-prose ul, .plan-prose ol { padding-left: 20px; color: var(--on-surface); margin-bottom: 12px; }
+.plan-prose li { margin-bottom: 6px; line-height: 1.6; }
+.plan-prose code { font-family: 'JetBrains Mono', monospace; font-size: 13px; background: var(--surface-container); padding: 2px 6px; border-radius: 3px; color: var(--secondary); }
+.plan-prose pre { background: var(--surface-container-lowest); border: 1px solid var(--outline-variant); border-radius: 4px; padding: 14px; margin: 12px 0; overflow-x: auto; }
+.plan-prose pre code { background: none; padding: 0; color: var(--on-surface); }
+.plan-prose strong { color: var(--on-surface); font-weight: 600; }
+.plan-prose blockquote { border-left: 2px solid var(--primary); padding-left: 14px; color: var(--on-surface-variant); font-style: italic; margin: 12px 0; }

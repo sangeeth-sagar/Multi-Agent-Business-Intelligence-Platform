@@ -1,0 +1,62 @@
+# ── Web framework ────────────────────────────────────────────────────────────
+fastapi==0.115.14
+uvicorn[standard]==0.34.3
+websockets==13.1
+
+# ── Pydantic ──────────────────────────────────────────────────────────────────
+pydantic==2.10.6
+pydantic-settings==2.7.1
+
+# ── LangChain / LangGraph stack ───────────────────────────────────────────────
+# All three packages must share the same langchain-core range.
+# langchain-google-genai 2.x requires langchain-core >=0.3.52,<0.4.0
+# langgraph 0.2.x         requires langchain-core >=0.2.43,<0.4.0  (compatible)
+# langchain-community 0.3.x requires langchain-core >=0.3.45       (compatible)
+# langchain 0.3.x         requires langchain-core >=0.3.58          (compatible)
+# → pin langchain-core to a single stable version inside all ranges
+langgraph==0.2.76
+langchain==0.3.25
+langchain-core==0.3.65
+langchain-google-genai==2.1.4
+langchain-community==0.3.20
+
+# ── Google Generative AI ──────────────────────────────────────────────────────
+# langchain-google-genai 2.x depends on google-ai-generativelanguage (not
+# google-generativeai). Remove the old google-generativeai==0.3.2 pin entirely —
+# it conflicted because langchain-google-genai 0.0.11 needed >=0.4.1 while
+# 0.3.2 < 0.4.1.  The new stack pulls in google-ai-generativelanguage
+# automatically; no explicit pin needed here.
+
+# ── Redis / Celery ────────────────────────────────────────────────────────────
+redis==5.2.1
+celery==5.5.2
+
+# ── Database ──────────────────────────────────────────────────────────────────
+psycopg2-binary==2.9.10
+sqlalchemy==2.0.40
+alembic==1.14.1
+
+# ── Vector store ─────────────────────────────────────────────────────────────
+# chromadb 0.5.x keeps the PersistentClient + Settings API used in chroma_store.py.
+# 1.x introduced breaking API changes (new Client, different Settings import).
+chromadb==0.5.23
+
+# ── Search ────────────────────────────────────────────────────────────────────
+tavily-python==0.5.0
+duckduckgo-search==6.3.7   # used as fallback in research_agent.py
+
+# ── Rate limiting / logging ───────────────────────────────────────────────────
+slowapi==0.1.9
+structlog==25.1.0
+
+# ── Observability ─────────────────────────────────────────────────────────────
+# Kept because chromadb 0.5.x already pulls opentelemetry-sdk/api as hard deps,
+# so these add no extra weight. Remove both lines if you drop chromadb 0.5.x.
+opentelemetry-sdk==1.29.0
+opentelemetry-api==1.29.0
+
+# ── Dev / test ────────────────────────────────────────────────────────────────
+python-dotenv==1.1.0
+pytest==8.3.5
+httpx==0.28.1
+pytest-asyncio==0.25.3

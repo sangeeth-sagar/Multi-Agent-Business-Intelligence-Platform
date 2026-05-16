@@ -1,0 +1,80 @@
+# ── Python ────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.Python
+pip-wheel-metadata/
+
+# ── Virtual environments ──────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+
+# ── Environment variables (NEVER commit real keys) ────────
+.env
+backend/app/.env
+!backend/app/.env.example
+
+# ── Database ──────────────────────────────────────────────
+*.db
+*.sqlite3
+
+# ── ChromaDB vector store ─────────────────────────────────
+chroma_db/
+chroma_data/
+backend/chroma_db/
+backend/chroma_data/
+
+# ── Celery ────────────────────────────────────────────────
+celerybeat-schedule
+celerybeat-schedule.db
+celerybeat.pid
+
+# ── Alembic ───────────────────────────────────────────────
+# Keep migrations but ignore compiled files
+backend/alembic/versions/*.pyc
+
+# ── Logs ──────────────────────────────────────────────────
+*.log
+logs/
+
+# ── Testing ───────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# ── IDE ───────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ── Node / Frontend ───────────────────────────────────────
+node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/.env.production
+
+# ── Build artifacts ───────────────────────────────────────
+dist/
+*.min.js.map
+
+# ── OS ────────────────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
